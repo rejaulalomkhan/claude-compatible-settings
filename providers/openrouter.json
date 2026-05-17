@@ -1,118 +1,13 @@
 {
-  "provider": "openrouter",
-  "name": "OpenRouter",
-  "description": "Configuration for OpenRouter - unified API for 100+ models",
-  "endpoint": {
-    "base_url": "https://openrouter.ai/api/v1",
-    "chat_endpoint": "/chat/completions",
-    "models_endpoint": "/models"
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "${OPENROUTER_API_KEY}",
+    "ANTHROPIC_BASE_URL": "https://openrouter.ai/api/v1",
+
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "anthropic/claude-3.5-haiku",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "anthropic/claude-3.7-sonnet",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "anthropic/claude-3-opus"
   },
-  "authentication": {
-    "type": "bearer_token",
-    "header": "Authorization",
-    "env_var": "OPENROUTER_API_KEY",
-    "prefix": "Bearer ",
-    "additional_headers": {
-      "HTTP-Referer": "https://github.com/rejaulalomkhan",
-      "X-Title": "Claude-Compatible-Settings"
-    }
-  },
-  "models": {
-    "recommended": "anthropic/claude-3.7-sonnet",
-    "categories": {
-      "anthropic": [
-        "anthropic/claude-3.7-sonnet",
-        "anthropic/claude-3.5-sonnet",
-        "anthropic/claude-3.5-haiku",
-        "anthropic/claude-3-opus"
-      ],
-      "openai": [
-        "openai/gpt-4o",
-        "openai/gpt-4o-mini",
-        "openai/o3-mini",
-        "openai/o1"
-      ],
-      "google": [
-        "google/gemini-2.0-flash-thinking-exp",
-        "google/gemini-2.0-flash-exp",
-        "google/gemini-pro-1.5"
-      ],
-      "meta": [
-        "meta-llama/llama-3.3-70b-instruct",
-        "meta-llama/llama-3.2-90b-vision-instruct"
-      ],
-      "deepseek": [
-        "deepseek/deepseek-chat",
-        "deepseek/deepseek-r1"
-      ],
-      "free_tier": [
-        "deepseek/deepseek-chat:free",
-        "meta-llama/llama-3.3-70b-instruct:free",
-        "google/gemini-2.0-flash-thinking-exp:free"
-      ]
-    }
-  },
-  "parameters": {
-    "temperature": {
-      "default": 0.7,
-      "min": 0.0,
-      "max": 2.0
-    },
-    "max_tokens": {
-      "default": 4096,
-      "min": 1,
-      "max": 128000
-    },
-    "top_p": {
-      "default": 1.0,
-      "min": 0.0,
-      "max": 1.0
-    },
-    "top_k": {
-      "default": 0,
-      "description": "0 = disabled"
-    },
-    "frequency_penalty": {
-      "default": 0.0,
-      "min": -2.0,
-      "max": 2.0
-    },
-    "presence_penalty": {
-      "default": 0.0,
-      "min": -2.0,
-      "max": 2.0
-    }
-  },
-  "request_format": {
-    "model": "anthropic/claude-3.7-sonnet",
-    "messages": [
-      {
-        "role": "system",
-        "content": "You are a helpful assistant."
-      },
-      {
-        "role": "user",
-        "content": "Hello!"
-      }
-    ],
-    "temperature": 0.7,
-    "max_tokens": 4096,
-    "stream": true
-  },
-  "response_format": "openai_compatible",
-  "features": [
-    "Free tier available",
-    "Pay-as-you-go pricing",
-    "Fallback models",
-    "Rate limits displayed in headers",
-    "Supports function calling",
-    "Supports vision models",
-    "Supports tool use"
-  ],
-  "notes": [
-    "Sign up at https://openrouter.ai",
-    "Add credits or use free-tier models",
-    "Include HTTP-Referer header for analytics",
-    "Check model pricing before use"
-  ]
+
+  "model": "opus",
+  "effortLevel": "high"
 }

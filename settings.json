@@ -1,0 +1,16 @@
+{
+  "_comment": "Safe public settings.json template - Replace YOUR_API_KEY with env var or actual key",
+  "_warning": "NEVER commit real API keys to public repositories!",
+
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "YOUR_API_KEY",
+    "ANTHROPIC_BASE_URL": "https://provider-api-endpoint.com",
+
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "model-small",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "model-medium",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "model-large"
+  },
+
+  "model": "opus",
+  "effortLevel": "high"
+}

@@ -1,92 +1,13 @@
 {
-  "provider": "ollama",
-  "name": "Ollama (Local)",
-  "description": "Configuration for local Ollama server hosting",
-  "endpoint": {
-    "base_url": "http://localhost:11434/v1",
-    "chat_endpoint": "/chat/completions",
-    "models_endpoint": "/models"
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "${OLLAMA_API_KEY}",
+    "ANTHROPIC_BASE_URL": "https://ollama.com",
+
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "kimi-k2.6:cloud",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "minimax-m2.7:cloud",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.1:cloud"
   },
-  "authentication": {
-    "type": "none_or_bearer",
-    "header": "Authorization",
-    "env_var": "OLLAMA_API_KEY",
-    "prefix": "Bearer ",
-    "note": "Local Ollama usually requires no auth. Add key only if OLLAMA_API_KEY is set."
-  },
-  "models": {
-    "recommended": "llama3.2:latest",
-    "available": [
-      "llama3.2:latest",
-      "llama3.1:latest",
-      "llama3:latest",
-      "mistral:latest",
-      "mixtral:latest",
-      "codellama:latest",
-      "phi4:latest",
-      "deepseek-r1:latest",
-      "qwen2.5:latest",
-      "gemma2:latest"
-    ],
-    "listing_command": "ollama list"
-  },
-  "parameters": {
-    "temperature": {
-      "default": 0.7,
-      "min": 0.0,
-      "max": 2.0,
-      "description": "Sampling temperature"
-    },
-    "num_predict": {
-      "default": -1,
-      "description": "Max tokens to predict (-1 = unlimited)"
-    },
-    "top_k": {
-      "default": 40,
-      "min": 0,
-      "description": "Top-k sampling"
-    },
-    "top_p": {
-      "default": 0.9,
-      "min": 0.0,
-      "max": 1.0,
-      "description": "Top-p (nucleus) sampling"
-    },
-    "repeat_penalty": {
-      "default": 1.1,
-      "description": "Penalty for repeating tokens"
-    }
-  },
-  "request_format": {
-    "model": "llama3.2:latest",
-    "messages": [
-      {
-        "role": "system",
-        "content": "You are a helpful coding assistant."
-      },
-      {
-        "role": "user",
-        "content": "Hello!"
-      }
-    ],
-    "stream": true,
-    "options": {
-      "temperature": 0.7,
-      "num_predict": -1
-    }
-  },
-  "response_format": "openai_compatible",
-  "installation": {
-    "macos": "curl -fsSL https://ollama.com/install.sh | sh",
-    "linux": "curl -fsSL https://ollama.com/install.sh | sh",
-    "windows": "Download from https://ollama.com/download",
-    "docker": "docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama"
-  },
-  "notes": [
-    "Run 'ollama serve' to start the server",
-    "Pull models with: ollama pull llama3.2",
-    "No internet required after model download",
-    "GPU acceleration available with CUDA/ROCm",
-    "Set OLLAMA_HOST=0.0.0.0 to allow remote connections"
-  ]
+
+  "model": "opus",
+  "effortLevel": "high"
 }
