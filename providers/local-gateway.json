@@ -1,0 +1,86 @@
+{
+  "provider": "local-gateway",
+  "name": "Local Gateway (OpenClaw)",
+  "description": "Configuration for self-hosted gateway like OpenClaw",
+  "endpoint": {
+    "base_url": "http://localhost:3000/v1",
+    "chat_endpoint": "/chat/completions",
+    "health_endpoint": "/health",
+    "admin_endpoint": "/admin"
+  },
+  "authentication": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "env_var": "GATEWAY_API_KEY",
+    "prefix": "Bearer ",
+    "optional": true,
+    "note": "Optional if running locally without auth"
+  },
+  "models": {
+    "recommended": "ollama/llama3.2:latest",
+    "source": "Configured in gateway admin panel",
+    "dynamic_loading": true
+  },
+  "parameters": {
+    "temperature": {
+      "default": 0.7,
+      "min": 0.0,
+      "max": 2.0
+    },
+    "max_tokens": {
+      "default": 4096,
+      "description": "Max tokens (gateway may enforce limits)"
+    },
+    "top_p": {
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "thinking": {
+      "default": "medium",
+      "options": ["low", "medium", "high", "maximum"],
+      "description": "Reasoning depth (if supported by model)"
+    },
+    "verbose": {
+      "default": false,
+      "description": "Include reasoning steps in output"
+    }
+  },
+  "request_format": {
+    "model": "ollama/llama3.2:latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant."
+      },
+      {
+        "role": "user",
+        "content": "Hello!"
+      }
+    ],
+    "temperature": 0.7,
+    "stream": true
+  },
+  "response_format": "openai_compatible",
+  "features": [
+    "Multiple model backends",
+    "Load balancing",
+    "Rate limiting",
+    "Usage tracking",
+    "Model fallback",
+    "Local caching"
+  ],
+  "setup_commands": {
+    "install": "npm install -g openclaw",
+    "config": "openclaw config init",
+    "start": "openclaw start",
+    "status": "openclaw status"
+  },
+  "notes": [
+    "Configure models in openclaw.json",
+    "Supports Ollama, OpenAI, Anthropic backends",
+    "Run 'openclaw status' to check health",
+    "Restart gateway after config changes",
+    "Default port: 3000"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "provider": "alibabacloud",
+  "name": "Alibaba Cloud (Qwen)",
+  "description": "Configuration for Alibaba Cloud's Qwen models via DashScope API",
+  "endpoint": {
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "chat_endpoint": "/chat/completions"
+  },
+  "authentication": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "env_var": "ALIBABA_API_KEY",
+    "prefix": "Bearer "
+  },
+  "models": {
+    "recommended": "qwen-max-latest",
+    "available": [
+      "qwen-max-latest",
+      "qwen-plus-latest",
+      "qwen-turbo-latest",
+      "qwen-coder-plus-latest",
+      "qwen2.5-72b-instruct",
+      "qwen2.5-32b-instruct",
+      "qwen2.5-14b-instruct",
+      "qwen2.5-7b-instruct"
+    ]
+  },
+  "parameters": {
+    "temperature": {
+      "default": 0.7,
+      "min": 0.0,
+      "max": 2.0,
+      "description": "Controls randomness: 0 = deterministic, 2 = very random"
+    },
+    "max_tokens": {
+      "default": 4096,
+      "min": 1,
+      "max": 8192,
+      "description": "Maximum tokens to generate"
+    },
+    "top_p": {
+      "default": 0.95,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "Nucleus sampling parameter"
+    },
+    "enable_search": {
+      "default": false,
+      "description": "Enable real-time web search augmentation"
+    }
+  },
+  "request_format": {
+    "model": "qwen-max-latest",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant."
+      },
+      {
+        "role": "user",
+        "content": "Hello!"
+      }
+    ],
+    "temperature": 0.7,
+    "max_tokens": 4096,
+    "stream": false
+  },
+  "response_format": "openai_compatible",
+  "notes": [
+    "Requires Alibaba Cloud account and DashScope API key",
+    "Free tier available with rate limits",
+    "Supports streaming responses",
+    "Enable search for real-time information"
+  ]
+}
